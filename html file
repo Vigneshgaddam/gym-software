@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VGR - Gym Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page">
+        <header class="landing-header">
+            <nav class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>VGR</span>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn--outline" onclick="showLoginModal()">Login</button>
+                    <button class="btn btn--primary" onclick="requestDemo()">Request Demo</button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="landing-main">
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h1>Complete Gym Management Solution</h1>
+                    <p>Streamline your fitness business with our comprehensive platform. Manage members, trainers, workouts, and analytics - all in one place.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn--primary btn--lg" onclick="requestDemo()">
+                            <i class="fas fa-play"></i>
+                            Get Started Today
+                        </button>
+                        <button class="btn btn--outline btn--lg" onclick="showLoginModal()">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Login to Dashboard
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Gyms Using Our Platform</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Active Members</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Customer Satisfaction</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features-section">
+                <div class="section-header">
+                    <h2>Everything You Need to Manage Your Gym</h2>
+                    <p>Powerful features designed for modern fitness businesses</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Member Management</h3>
+                        <p>Complete member profiles, check-ins, progress tracking, and communication tools.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3>Trainer Tools</h3>
+                        <p>Manage trainer schedules, client assignments, and performance metrics.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h3>Workout Planning</h3>
+                        <p>500+ exercises database with customizable workout plans for every goal.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Analytics & Reports</h3>
+                        <p>Real-time insights, revenue tracking, and detailed performance analytics.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Payment Processing</h3>
+                        <p>Automated billing, payment tracking, and membership renewal management.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Class Scheduling</h3>
+                        <p>Easy class booking, capacity management, and instructor assignments.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="testimonials-section">
+                <h2>What Our Customers Say</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"FitZone Pro transformed how we manage our gym. Member retention increased by 40% since we started using it."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <strong>Rajesh Kumar</strong>
+                            <span>Owner, PowerFit Gym</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"The workout planning tools are incredible. My clients love their personalized fitness programs."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <strong>Sarah Wilson</strong>
+                            <span>Personal Trainer</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="landing-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>FitZone Pro</span>
+                    </div>
+                    <p>Complete gym management solution for modern fitness businesses.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Fitness Street, Mumbai, India</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> info@fitzonepro.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li>Member Management</li>
+                        <li>Workout Planning</li>
+                        <li>Analytics</li>
+                        <li>Payment Processing</li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-page" class="page hidden">
+        <div class="dashboard-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>FitZone Pro</span>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="members">
+                        <i class="fas fa-users"></i>
+                        <span>Members</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="trainers">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Trainers</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="workouts">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>Workouts</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="nutrition">
+                        <i class="fas fa-apple-alt"></i>
+                        <span>Nutrition</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="classes">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Classes</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="billing">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Billing</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="analytics">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="communication">
+                        <i class="fas fa-comments"></i>
+                        <span>Communication</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+                <div class="sidebar-footer">
+                    <button class="btn btn--outline btn--sm" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Header -->
+                <header class="dashboard-header">
+                    <div class="header-left">
+                        <h1 id="page-title">Dashboard</h1>
+                        <div class="breadcrumb" id="breadcrumb">
+                            <span>Home</span>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search..." id="global-search">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="header-actions">
+                            <button class="icon-btn" id="notifications-btn">
+                                <i class="fas fa-bell"></i>
+                                <span class="badge">3</span>
+                            </button>
+                            <div class="user-profile">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='%23626c71'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E" alt="Profile">
+                                <span>Admin</span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Content Area -->
+                <div class="content-area" id="content-area">
+                    <!-- Dashboard Overview -->
+                    <div class="content-section" id="dashboard-content">
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <div class="metric-value" id="total-members">103</div>
+                                    <div class="metric-label">Total Members</div>
+                                    <div class="metric-trend positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +8 this month
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <div class="metric-value">6</div>
+                                    <div class="metric-label">Active Trainers</div>
+                                    <div class="metric-trend positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +1 this month
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <i class="fas fa-rupee-sign"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <div class="metric-value">₹2,51,000</div>
+                                    <div class="metric-label">Monthly Revenue</div>
+                                    <div class="metric-trend positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +7.2% this month
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="metric-info">
+                                    <div class="metric-value">70</div>
+                                    <div class="metric-label">Class Bookings</div>
+                                    <div class="metric-trend positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        +12 this week
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-charts">
+                            <div class="chart-container">
+                                <div class="chart-header">
+                                    <h3>Member Growth</h3>
+                                    <select class="form-control" style="width: auto;">
+                                        <option>Last 9 Months</option>
+                                        <option>Last 6 Months</option>
+                                        <option>Last Year</option>
+                                    </select>
+                                </div>
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="memberGrowthChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <div class="chart-header">
+                                    <h3>Revenue Trends</h3>
+                                    <select class="form-control" style="width: auto;">
+                                        <option>Monthly</option>
+                                        <option>Quarterly</option>
+                                        <option>Yearly</option>
+                                    </select>
+                                </div>
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="revenueChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-actions">
+                            <h3>Quick Actions</h3>
+                            <div class="quick-actions-grid">
+                                <button class="action-btn" onclick="showAddMemberModal()">
+                                    <i class="fas fa-user-plus"></i>
+                                    <span>Add New Member</span>
+                                </button>
+                                <button class="action-btn" onclick="navigateToPage('classes')">
+                                    <i class="fas fa-calendar-plus"></i>
+                                    <span>Schedule Class</span>
+                                </button>
+                                <button class="action-btn" onclick="navigateToPage('workouts')">
+                                    <i class="fas fa-plus"></i>
+                                    <span>Create Workout Plan</span>
+                                </button>
+                                <button class="action-btn" onclick="navigateToPage('billing')">
+                                    <i class="fas fa-file-invoice"></i>
+                                    <span>Generate Report</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="recent-activities">
+                            <h3>Recent Activities</h3>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div class="activity-info">
+                                        <div class="activity-title">New member registered</div>
+                                        <div class="activity-desc">Kavya Nair joined with Standard plan</div>
+                                        <div class="activity-time">2 hours ago</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-credit-card"></i>
+                                    </div>
+                                    <div class="activity-info">
+                                        <div class="activity-title">Payment received</div>
+                                        <div class="activity-desc">₹4,999 from Priya Sharma</div>
+                                        <div class="activity-time">4 hours ago</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-calendar-check"></i>
+                                    </div>
+                                    <div class="activity-info">
+                                        <div class="activity-title">Class completed</div>
+                                        <div class="activity-desc">Morning Yoga session by Sarah Wilson</div>
+                                        <div class="activity-time">6 hours ago</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Members Section -->
+                    <div class="content-section hidden" id="members-content">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <h2>Member Management</h2>
+                                <p>Manage gym members, their profiles, and membership status</p>
+                            </div>
+                            <div class="section-actions">
+                                <button class="btn btn--primary" onclick="showAddMemberModal()">
+                                    <i class="fas fa-plus"></i>
+                                    Add Member
+                                </button>
+                                <button class="btn btn--outline">
+                                    <i class="fas fa-download"></i>
+                                    Export
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="filters-section">
+                            <div class="search-filter">
+                                <input type="text" placeholder="Search members..." id="member-search" class="form-control">
+                            </div>
+                            <div class="filter-controls">
+                                <select id="status-filter" class="form-control">
+                                    <option value="">All Status</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                    <option value="Expired">Expired</option>
+                                </select>
+                                <select id="plan-filter" class="form-control">
+                                    <option value="">All Plans</option>
+                                    <option value="Basic">Basic</option>
+                                    <option value="Standard">Standard</option>
+                                    <option value="Premium">Premium</option>
+                                    <option value="VIP">VIP</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="data-table" id="members-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Plan</th>
+                                        <th>Status</th>
+                                        <th>Join Date</th>
+                                        <th>Last Visit</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="members-table-body">
+                                    <!-- Members will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Other content sections will be added here -->
+                    <div class="content-section hidden" id="trainers-content">
+                        <div class="section-header">
+                            <h2>Trainer Management</h2>
+                            <button class="btn btn--primary">
+                                <i class="fas fa-plus"></i>
+                                Add Trainer
+                            </button>
+                        </div>
+                        <div class="trainers-grid" id="trainers-grid">
+                            <!-- Trainers will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="content-section hidden" id="workouts-content">
+                        <div class="section-header">
+                            <h2>Workout Planning</h2>
+                            <button class="btn btn--primary">
+                                <i class="fas fa-plus"></i>
+                                Create Workout Plan
+                            </button>
+                        </div>
+                        <div class="workout-builder">
+                            <div class="exercises-library">
+                                <h3>Exercise Library</h3>
+                                <div class="exercises-grid" id="exercises-grid">
+                                    <!-- Exercises will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section hidden" id="nutrition-content">
+                        <h2>Nutrition Planning</h2>
+                        <p>Create and manage diet plans for members.</p>
+                    </div>
+
+                    <div class="content-section hidden" id="classes-content">
+                        <div class="section-header">
+                            <h2>Class Management</h2>
+                            <button class="btn btn--primary">
+                                <i class="fas fa-plus"></i>
+                                Add Class
+                            </button>
+                        </div>
+                        <div class="classes-grid" id="classes-grid">
+                            <!-- Classes will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="content-section hidden" id="billing-content">
+                        <h2>Billing & Payments</h2>
+                        <p>Manage member payments and billing.</p>
+                    </div>
+
+                    <div class="content-section hidden" id="analytics-content">
+                        <div class="section-header">
+                            <h2>Analytics & Reports</h2>
+                        </div>
+                        <div class="analytics-dashboard">
+                            <div class="chart-container">
+                                <h3>Member Growth Analytics</h3>
+                                <div style="position: relative; height: 400px;">
+                                    <canvas id="analyticsChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section hidden" id="communication-content">
+                        <h2>Communication Center</h2>
+                        <p>Send messages and announcements to members.</p>
+                    </div>
+
+                    <div class="content-section hidden" id="settings-content">
+                        <h2>Settings</h2>
+                        <p>Configure gym settings and preferences.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeModal('login-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login to Dashboard</h3>
+                <button class="modal-close" onclick="closeModal('login-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" value="admin@fitzonepro.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" value="admin123" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">
+                        Login
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Member Modal -->
+    <div id="add-member-modal" class="modal hidden">
+        <div class="modal-overlay" onclick="closeModal('add-member-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Member</h3>
+                <button class="modal-close" onclick="closeModal('add-member-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="add-member-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Age</label>
+                            <input type="number" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Membership Plan</label>
+                            <select class="form-control" required>
+                                <option value="">Select Plan</option>
+                                <option value="Basic">Basic - ₹1,999/month</option>
+                                <option value="Standard">Standard - ₹4,999/3months</option>
+                                <option value="Premium">Premium - ₹8,999/6months</option>
+                                <option value="VIP">VIP - ₹15,999/year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select class="form-control" required>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn--outline" onclick="closeModal('add-member-modal')">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn--primary">
+                            Add Member
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
